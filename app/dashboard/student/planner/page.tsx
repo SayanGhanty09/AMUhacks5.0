@@ -1,13 +1,24 @@
 'use client'
 
-import Link from 'next/link'
-import { Button } from '@/components/ui/button'
+import { StudentSidebar } from '@/components/student-sidebar'
 import { Card } from '@/components/ui/card'
-import { Menu, X, ChevronLeft, Plus, CheckCircle, Clock, AlertCircle } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import {
+  Plus,
+  CheckCircle,
+  Clock,
+  AlertCircle,
+  Calendar,
+  ChevronRight,
+  Sparkles,
+  Brain,
+  X,
+  Layout
+} from 'lucide-react'
 import { useState } from 'react'
 
 export default function PlannerPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
   const [showAddTask, setShowAddTask] = useState(false)
   const [newTask, setNewTask] = useState({ title: '', subject: '', deadline: '', priority: 'medium' })
 
@@ -52,191 +63,203 @@ export default function PlannerPage() {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'high':
-        return 'bg-red-50 text-red-700'
-      case 'medium':
-        return 'bg-yellow-50 text-yellow-700'
-      case 'low':
-        return 'bg-green-50 text-green-700'
-      default:
-        return 'bg-gray-50 text-gray-700'
+      case 'high': return 'text-red-500 bg-red-500/10 border-red-500/20'
+      case 'medium': return 'text-orange-500 bg-orange-500/10 border-orange-500/20'
+      case 'low': return 'text-green-500 bg-green-500/10 border-green-500/20'
+      default: return 'text-slate-500 bg-slate-500/10 border-slate-500/20'
     }
-  }
-
-  const getPriorityBorder = (priority: string) => {
-    switch (priority) {
-      case 'high':
-        return 'border-red-200'
-      case 'medium':
-        return 'border-yellow-200'
-      case 'low':
-        return 'border-green-200'
-      default:
-        return 'border-gray-200'
-    }
-  }
-
-  const getDaysUntil = (deadline: string) => {
-    const today = new Date()
-    const deadlineDate = new Date(deadline)
-    const diffTime = deadlineDate.getTime() - today.getTime()
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
-    return diffDays
   }
 
   return (
-    <div className="min-h-screen bg-background flex">
-      {/* Sidebar */}
-      <aside
-        className={`${
-          sidebarOpen ? 'w-64' : 'w-20'
-        } bg-sidebar-background text-sidebar-foreground transition-all duration-300 border-r border-sidebar-border flex flex-col`}
-      >
-        <div className="p-4 border-b border-sidebar-border flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-sidebar-primary flex items-center justify-center text-sidebar-primary-foreground font-bold">
-              GD
-            </div>
-            {sidebarOpen && <span className="font-bold">GROW-DEX</span>}
-          </Link>
-          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-sidebar-foreground">
-            {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
+    <div className="min-h-screen bg-background text-foreground">
+      <StudentSidebar />
 
-        <nav className="flex-1 p-4 space-y-2">
-          <Link href="/dashboard/student" className="flex items-center gap-3 p-3 rounded-lg hover:bg-sidebar-accent/50 transition">
-            <ChevronLeft className="w-5 h-5" />
-            {sidebarOpen && <span className="text-sm">Back to Dashboard</span>}
-          </Link>
-        </nav>
-      </aside>
+      <main className="lg:pl-64 pt-16 min-h-screen relative overflow-hidden">
+        {/* Background Depth Elements */}
+        <div className="absolute top-20 right-[10%] w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-20 left-[5%] w-96 h-96 bg-secondary/5 rounded-full blur-3xl animate-float" />
 
-      {/* Main Content */}
-      <main className="flex-1 p-6 lg:p-8">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Smart Study Planner</h1>
-            <p className="text-muted-foreground">Organize your tasks and manage your study schedule efficiently</p>
-          </div>
-          <Button onClick={() => setShowAddTask(true)} className="bg-primary hover:bg-primary/90">
-            <Plus className="w-4 h-4 mr-2" />
-            Add Task
-          </Button>
-        </div>
-
-        {/* Add Task Form */}
-        {showAddTask && (
-          <Card className="p-6 mb-8 border-border">
-            <h3 className="text-lg font-semibold mb-4">Add New Task</h3>
-            <div className="grid md:grid-cols-2 gap-4 mb-4">
-              <div>
-                <label className="block text-sm font-medium mb-2">Task Title</label>
-                <input
-                  type="text"
-                  placeholder="e.g., Study Chapter 5"
-                  value={newTask.title}
-                  onChange={(e) => setNewTask({ ...newTask, title: e.target.value })}
-                  className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">Subject</label>
-                <input
-                  type="text"
-                  placeholder="e.g., Mathematics"
-                  value={newTask.subject}
-                  onChange={(e) => setNewTask({ ...newTask, subject: e.target.value })}
-                  className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">Deadline</label>
-                <input
-                  type="date"
-                  value={newTask.deadline}
-                  onChange={(e) => setNewTask({ ...newTask, deadline: e.target.value })}
-                  className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">Priority</label>
-                <select
-                  value={newTask.priority}
-                  onChange={(e) => setNewTask({ ...newTask, priority: e.target.value })}
-                  className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-                >
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
-                </select>
-              </div>
+        <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto relative z-10">
+          {/* Header */}
+          <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <p className="text-primary font-black text-xs uppercase tracking-[0.3em] mb-3">Efficiency Engine</p>
+              <h1 className="text-4xl font-black tracking-tighter text-slate-900 mb-2">Smart Study Planner</h1>
+              <p className="text-muted-foreground font-medium">Algorithmic scheduling for optimized academic output.</p>
             </div>
             <div className="flex gap-3">
-              <Button className="bg-primary hover:bg-primary/90">Create Task</Button>
-              <Button variant="outline" onClick={() => setShowAddTask(false)}>
-                Cancel
+              <Button onClick={() => setShowAddTask(!showAddTask)} className="rounded-xl font-bold px-8 h-12 shadow-lg shadow-primary/25 hover:scale-105 transition-all">
+                {showAddTask ? <><X className="w-4 h-4 mr-2" /> CLOSE PANEL</> : <><Plus className="w-4 h-4 mr-2" /> NEW OBJECTIVE</>}
               </Button>
             </div>
-          </Card>
-        )}
-
-        {/* Tasks Grid */}
-        <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Your Tasks</h2>
-
-          {/* Active Tasks */}
-          <div className="space-y-3">
-            {tasks.filter((t) => !t.completed).map((task) => (
-              <Card key={task.id} className={`p-6 border-2 border-l-4 ${getPriorityBorder(task.priority)}`}>
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-lg font-semibold">{task.title}</h3>
-                      <span className={`text-xs font-semibold px-2 py-1 rounded ${getPriorityColor(task.priority)}`}>
-                        {task.priority.toUpperCase()}
-                      </span>
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-3">{task.subject}</p>
-                    <div className="flex items-center gap-6 flex-wrap">
-                      <div className="flex items-center gap-2 text-sm">
-                        <Clock className="w-4 h-4 text-muted-foreground" />
-                        <span>{task.estimatedHours}h estimated</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <AlertCircle className="w-4 h-4 text-primary" />
-                        <span>{getDaysUntil(task.deadline)} days remaining</span>
-                      </div>
-                    </div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    Start
-                  </Button>
-                </div>
-              </Card>
-            ))}
           </div>
 
-          {/* Completed Tasks */}
-          {tasks.filter((t) => t.completed).length > 0 && (
-            <div className="mt-8">
-              <h3 className="text-lg font-semibold mb-3 text-muted-foreground">Completed</h3>
-              <div className="space-y-2">
-                {tasks.filter((t) => t.completed).map((task) => (
-                  <Card key={task.id} className="p-4 border-border bg-card/50 opacity-75">
-                    <div className="flex items-center gap-3">
-                      <CheckCircle className="w-5 h-5 text-green-600" />
-                      <div className="flex-1">
-                        <p className="text-sm line-through text-muted-foreground">{task.title}</p>
+          {/* Add Task Panel */}
+          {showAddTask && (
+            <Card className="glass-card p-10 mb-10 border-primary/20 bg-primary/[0.02] relative overflow-hidden">
+              <div className="absolute -right-8 -bottom-8 w-32 h-32 bg-primary/5 rounded-full blur-2xl" />
+              <h3 className="text-xl font-black text-slate-900 mb-8 uppercase tracking-tight flex items-center gap-3">
+                <Layout className="w-5 h-5 text-primary" /> Define New Task
+              </h3>
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div>
+                  <label className="block text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-3 ml-1">Objective Title</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Master DP Algorithms"
+                    className="w-full h-12 px-5 border-2 border-slate-100 rounded-xl focus:border-primary/30 focus:outline-none bg-white/50 backdrop-blur-sm transition-all font-bold placeholder:text-slate-300"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-3 ml-1">Domain / Subject</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Computer Science"
+                    className="w-full h-12 px-5 border-2 border-slate-100 rounded-xl focus:border-primary/30 focus:outline-none bg-white/50 backdrop-blur-sm transition-all font-bold placeholder:text-slate-300"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-3 ml-1">Target Milestone</label>
+                  <input
+                    type="date"
+                    className="w-full h-12 px-5 border-2 border-slate-100 rounded-xl focus:border-primary/30 focus:outline-none bg-white/50 backdrop-blur-sm transition-all font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-3 ml-1">Priority Index</label>
+                  <select className="w-full h-12 px-5 border-2 border-slate-100 rounded-xl focus:border-primary/30 focus:outline-none bg-white/50 backdrop-blur-sm transition-all font-bold">
+                    <option value="low">Low Impact</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">Critical / High</option>
+                  </select>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <Button className="h-12 px-10 rounded-xl font-black shadow-xl shadow-primary/20">CREATE OBJECTIVE</Button>
+                <Button variant="ghost" onClick={() => setShowAddTask(false)} className="h-12 px-8 font-black text-slate-400 hover:text-slate-900">CANCEL</Button>
+              </div>
+            </Card>
+          )}
+
+          {/* Planner Content */}
+          <div className="grid lg:grid-cols-3 gap-10">
+            {/* Primary Task Column */}
+            <div className="lg:col-span-2 space-y-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Active Trajectory</h2>
+                <Badge className="bg-slate-900 text-white border-none font-black text-[9px] px-3 py-1 tracking-widest">{tasks.filter(t => !t.completed).length} REMAINING</Badge>
+              </div>
+
+              <div className="space-y-4">
+                {tasks.filter((t) => !t.completed).map((task) => (
+                  <Card key={task.id} className="glass-card p-8 group hover:scale-[1.01] transition-all cursor-pointer relative overflow-hidden">
+                    <div className="absolute top-0 right-0">
+                      <div className={`px-4 py-2 text-[10px] font-black uppercase tracking-widest rounded-bl-2xl border-l border-b ${getPriorityColor(task.priority)}`}>
+                        {task.priority} Priority
                       </div>
-                      <span className="text-xs text-muted-foreground">{task.subject}</span>
+                    </div>
+
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
+                      <div className="flex-1">
+                        <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-2">{task.subject}</p>
+                        <h3 className="text-xl font-black text-slate-900 mb-6 group-hover:text-primary transition-colors leading-tight">{task.title}</h3>
+                        <div className="flex items-center gap-10 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                          <span className="flex items-center gap-2"><Clock className="w-4 h-4 opacity-40" /> Intensity: {task.estimatedHours}H</span>
+                          <span className="flex items-center gap-2 text-primary/80"><Calendar className="w-4 h-4 opacity-40" /> Cycles: 3-Day Forecast</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="px-6 py-2.5 bg-slate-50 rounded-xl border border-slate-100 flex flex-col items-center justify-center">
+                          <span className="text-[9px] font-black text-muted-foreground uppercase opacity-60">DUE IN</span>
+                          <span className="text-lg font-black text-slate-900 leading-none">3 Days</span>
+                        </div>
+                        <Button className="h-14 w-14 rounded-2xl shadow-xl shadow-primary/20 flex items-center justify-center p-0">
+                          <ChevronRight className="w-6 h-6" />
+                        </Button>
+                      </div>
                     </div>
                   </Card>
                 ))}
               </div>
+
+              {/* Completed Section */}
+              <div className="pt-10">
+                <div className="flex items-center gap-4 mb-8">
+                  <h3 className="text-sm font-black text-muted-foreground uppercase tracking-[0.2em]">Archived Milestones</h3>
+                  <div className="h-px flex-1 bg-slate-100" />
+                </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {tasks.filter((t) => t.completed).map((task) => (
+                    <Card key={task.id} className="glass-card p-6 opacity-60 bg-slate-50/50 grayscale group hover:grayscale-0 hover:opacity-100 transition-all border-dashed">
+                      <div className="flex items-center gap-4">
+                        <div className="p-2 bg-green-500 text-white rounded-xl shadow-lg shadow-green-500/20">
+                          <CheckCircle className="w-4 h-4" />
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="text-sm font-black text-slate-900 group-hover:text-green-600 transition-colors line-through decoration-slate-900/10 mb-0.5">{task.title}</h4>
+                          <p className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">{task.subject}</p>
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              </div>
             </div>
-          )}
+
+            {/* Sidebar Stats */}
+            <div className="space-y-8">
+              <Card className="glass-card p-8 bg-slate-900 text-white relative overflow-hidden group">
+                <Brain className="absolute -right-8 -top-8 w-40 h-40 opacity-10 group-hover:rotate-12 transition-transform" />
+                <h2 className="text-lg font-black mb-8 flex items-center gap-3 relative z-10 uppercase tracking-tight">
+                  <Sparkles className="w-5 h-5 text-primary" /> AI Schedule Audit
+                </h2>
+                <div className="space-y-6 relative z-10">
+                  <div className="p-5 rounded-3xl bg-white/5 border border-white/10">
+                    <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-3">Efficiency Insight</p>
+                    <p className="text-xs font-bold leading-relaxed text-slate-300 italic">“Detected high density of Math tasks in Cycle 2. Recommended: Shift Physics to Cycle 3 for optimal cognitive retention.”</p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center">
+                      <p className="text-[9px] font-black text-slate-500 uppercase mb-2">Completion Rate</p>
+                      <p className="text-2xl font-black text-white">92%</p>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center">
+                      <p className="text-[9px] font-black text-slate-500 uppercase mb-2">Focus Quotient</p>
+                      <p className="text-2xl font-black text-secondary">8.4</p>
+                    </div>
+                  </div>
+                </div>
+                <Button className="w-full mt-10 h-12 rounded-xl bg-white text-slate-900 font-black hover:bg-slate-100 transition-all shadow-xl shadow-white/5 relative z-10">OPTIMIZE MY WEEK</Button>
+              </Card>
+
+              <Card className="glass-card p-8">
+                <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-8">Capacity Index</h2>
+                <div className="space-y-8">
+                  <div>
+                    <div className="flex justify-between text-[10px] font-black uppercase tracking-widest mb-3">
+                      <span className="text-slate-500">Weekly Bandwidth</span>
+                      <span className="text-primary">85% LOADED</span>
+                    </div>
+                    <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="h-full bg-primary" style={{ width: '85%' }} />
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-[10px] font-black uppercase tracking-widest mb-3">
+                      <span className="text-slate-500">Project Velocity</span>
+                      <span className="text-secondary">EXCEPTIONAL</span>
+                    </div>
+                    <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="h-full bg-secondary" style={{ width: '92%' }} />
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+                    <p className="text-[10px] font-bold text-slate-500 leading-tight">Current trend indicates you will complete <span className="text-slate-900 font-black">4 OBJECTIVES</span> earlier than predicted.</p>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
         </div>
       </main>
     </div>

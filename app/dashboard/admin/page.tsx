@@ -1,296 +1,235 @@
 'use client'
 
-import Link from 'next/link'
-import { Button } from '@/components/ui/button'
+import { AdminSidebar } from '@/components/admin-sidebar'
 import { Card } from '@/components/ui/card'
-import { LogOut, Menu, X, BarChart3, Users, TrendingUp, AlertCircle, Zap } from 'lucide-react'
-import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import {
+  BarChart3,
+  Users,
+  TrendingUp,
+  AlertTriangle,
+  CheckCircle,
+  ArrowRight,
+  ShieldCheck,
+  ChevronRight,
+  Briefcase,
+  Activity
+} from 'lucide-react'
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell
+} from 'recharts'
+
+const data = [
+  { name: 'Sep', value: 62 },
+  { name: 'Oct', value: 68 },
+  { name: 'Nov', value: 65 },
+  { name: 'Dec', value: 74 },
+  { name: 'Jan', value: 78 },
+  { name: 'Feb', value: 85 },
+]
+
+const deptData = [
+  { name: 'CSE', value: 850, color: 'hsl(var(--primary))' },
+  { name: 'ECE', value: 620, color: 'hsl(var(--secondary))' },
+  { name: 'ME', value: 480, color: '#f87171' },
+  { name: 'CE', value: 530, color: '#fbbf24' },
+]
 
 export default function AdminDashboard() {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
-
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Header */}
-      <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
-        <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="lg:hidden"
-            >
-              {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <Zap className="w-5 h-5 text-primary-foreground" />
-              </div>
-              <span className="font-bold text-xl">GROW-DEX</span>
+      <AdminSidebar />
+
+      <main className="lg:pl-64 pt-16 min-h-screen relative overflow-hidden">
+        {/* Background Depth Elements */}
+        <div className="absolute top-20 right-[10%] w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-20 left-[5%] w-96 h-96 bg-secondary/5 rounded-full blur-3xl animate-float" />
+
+        <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto relative z-10">
+          {/* Header */}
+          <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <p className="text-primary font-black text-xs uppercase tracking-[0.3em] mb-3">Institutional Overview</p>
+              <h1 className="text-4xl font-black tracking-tighter text-slate-900 mb-2">Campus Dashboard</h1>
+              <p className="text-muted-foreground font-medium">Real-time intelligence and institutional performance markers.</p>
+            </div>
+            <div className="flex gap-3">
+              <Button variant="outline" className="rounded-xl border-2 font-bold px-6 h-12 hover:bg-white transition-all">Export Report</Button>
+              <Button className="rounded-xl font-bold px-8 h-12 shadow-lg shadow-primary/25 hover:scale-105 transition-all">Live Insights</Button>
             </div>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="text-sm text-muted-foreground">Admin Dashboard</span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => window.location.href = '/'}
-            >
-              <LogOut className="w-4 h-4" />
-            </Button>
+
+          {/* Quick Stats */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            {[
+              { label: 'Total Students', value: '2,480', icon: Users, color: 'text-primary', bg: 'bg-primary/10' },
+              { label: 'Avg. Attendance', value: '94.2%', icon: BarChart3, color: 'text-secondary', bg: 'bg-secondary/10' },
+              { label: 'Placement Rate', value: '88%', icon: Briefcase, color: 'text-green-600', bg: 'bg-green-500/10' },
+              { label: 'Risk Alerts', value: '12', icon: AlertTriangle, color: 'text-destructive', bg: 'bg-destructive/10' },
+            ].map((stat, i) => (
+              <Card key={i} className="glass-card p-6 group hover:translate-y-[-4px] transition-all duration-300">
+                <div className="flex items-center justify-between mb-4">
+                  <div className={`p-3 rounded-2xl ${stat.bg} ${stat.color} group-hover:scale-110 transition-transform`}>
+                    <stat.icon className="w-6 h-6" />
+                  </div>
+                  <Badge variant="secondary" className="bg-white/50 text-[10px] font-black py-0.5 border-none">LIVE</Badge>
+                </div>
+                <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">{stat.label}</p>
+                <p className="text-3xl font-black text-slate-900">{stat.value}</p>
+              </Card>
+            ))}
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-8 mb-10">
+            {/* Enrollment Growth */}
+            <Card className="lg:col-span-2 glass-card p-8">
+              <div className="flex items-center justify-between mb-8">
+                <div>
+                  <h2 className="text-2xl font-black text-slate-900">Placement Probability Trend</h2>
+                  <p className="text-sm text-muted-foreground font-medium">Monthly projections across all cohorts</p>
+                </div>
+                <div className="flex gap-2">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-primary/5 rounded-full text-[10px] font-black text-primary border border-primary/10">PROJECTION</div>
+                </div>
+              </div>
+              <div className="h-[350px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={data}>
+                    <defs>
+                      <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                    <XAxis
+                      dataKey="name"
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))', fontWeight: 600 }}
+                    />
+                    <YAxis
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))', fontWeight: 600 }}
+                    />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.9)', backdropFilter: 'blur(10px)', border: '1px solid hsl(var(--border))', borderRadius: '16px', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}
+                    />
+                    <Area type="monotone" dataKey="value" stroke="hsl(var(--primary))" strokeWidth={4} fillOpacity={1} fill="url(#colorValue)" />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </Card>
+
+            {/* Department Breakdown */}
+            <Card className="glass-card p-8 flex flex-col items-center justify-center text-center">
+              <div className="relative w-full h-[250px] mb-8">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={deptData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={70}
+                      outerRadius={90}
+                      paddingAngle={8}
+                      dataKey="value"
+                      stroke="none"
+                    >
+                      {deptData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip />
+                  </PieChart>
+                </ResponsiveContainer>
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <p className="text-3xl font-black text-slate-900 leading-none">2.4k</p>
+                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Students</p>
+                </div>
+              </div>
+              <h3 className="text-xl font-black text-slate-900 mb-4">Department Load</h3>
+              <div className="w-full space-y-3">
+                {deptData.map((dept, i) => (
+                  <div key={i} className="flex items-center justify-between group">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: dept.color }} />
+                      <span className="text-xs font-bold text-slate-600 group-hover:text-slate-900 transition-colors">{dept.name}</span>
+                    </div>
+                    <span className="text-xs font-black text-slate-900">{dept.value}</span>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            {/* Critical Alerts */}
+            <Card className="glass-card border-l-4 border-l-destructive overflow-hidden">
+              <div className="p-6 border-b border-border flex items-center justify-between">
+                <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                  <AlertTriangle className="w-5 h-5 text-destructive" /> Immediate Attention
+                </h3>
+                <Badge variant="destructive" className="font-bold">12 ALERTS</Badge>
+              </div>
+              <div className="p-2">
+                {[
+                  { title: 'High Attrition Risk', dept: 'Mechanical Year 2', trend: 'Critical', color: 'text-red-600' },
+                  { title: 'Attendance Drop', dept: 'ECE Year 4 Section B', trend: 'High', color: 'text-orange-600' },
+                  { title: 'Certification Lag', dept: 'CS Year 3 (Azure)', trend: 'Moderate', color: 'text-yellow-600' },
+                ].map((alert, i) => (
+                  <div key={i} className="p-4 flex items-center justify-between hover:bg-red-50/50 rounded-xl transition-colors group cursor-pointer">
+                    <div>
+                      <h4 className="font-bold text-slate-800 group-hover:text-slate-900">{alert.title}</h4>
+                      <p className="text-xs text-muted-foreground font-medium">{alert.dept}</p>
+                    </div>
+                    <div className="text-right">
+                      <Badge variant="outline" className={`font-black text-[10px] ${alert.color} border-current`}>{alert.trend}</Badge>
+                      <ChevronRight className="w-4 h-4 ml-2 inline-block text-muted-foreground group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="p-4 bg-muted/30">
+                <Button variant="ghost" className="w-full text-xs font-bold text-muted-foreground hover:text-primary">VIEW ALL RISK ALERTS</Button>
+              </div>
+            </Card>
+
+            {/* Campus Highlights */}
+            <Card className="glass-card overflow-hidden">
+              <div className="p-6 border-b border-border">
+                <h3 className="text-lg font-black text-slate-900">Institutional Highlights</h3>
+              </div>
+              <div className="p-6 grid grid-cols-2 gap-4">
+                <div className="p-5 rounded-2xl bg-primary/5 border border-primary/10 group cursor-pointer hover:bg-primary/10 transition-all">
+                  <TrendingUp className="w-8 h-8 text-primary mb-3 group-hover:scale-110 transition-transform" />
+                  <h4 className="font-black text-slate-900 leading-tight">Skill Lift +22%</h4>
+                  <p className="text-[10px] text-muted-foreground font-bold mt-1 uppercase tracking-tighter">Cohort 2024</p>
+                </div>
+                <div className="p-5 rounded-2xl bg-secondary/5 border border-secondary/10 group cursor-pointer hover:bg-secondary/10 transition-all">
+                  <CheckCircle className="w-8 h-8 text-secondary mb-3 group-hover:scale-110 transition-transform" />
+                  <h4 className="font-black text-slate-900 leading-tight">Placement Target Met</h4>
+                  <p className="text-[10px] text-muted-foreground font-bold mt-1 uppercase tracking-tighter">CSE DEPT</p>
+                </div>
+              </div>
+              <div className="px-6 pb-6">
+                <Button className="w-full bg-slate-900 text-white hover:bg-slate-800 rounded-xl font-bold h-12 shadow-xl shadow-slate-900/10">Generate Strategy Report</Button>
+              </div>
+            </Card>
           </div>
         </div>
-      </header>
-
-      <div className="flex">
-        {/* Sidebar */}
-        <aside
-          className={`fixed lg:static inset-y-0 left-0 w-64 bg-card border-r border-border transform transition-transform ${
-            sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
-          style={{ top: '64px' }}
-        >
-          <div className="p-6 space-y-4">
-            <Link href="/dashboard/admin" className="block">
-              <Button variant="ghost" className="w-full justify-start bg-primary/10 text-primary hover:bg-primary/20">
-                <BarChart3 className="w-4 h-4 mr-2" />
-                Overview
-              </Button>
-            </Link>
-            <Link href="/dashboard/admin/analytics" className="block">
-              <Button variant="ghost" className="w-full justify-start hover:bg-accent/10">
-                <TrendingUp className="w-4 h-4 mr-2" />
-                Analytics
-              </Button>
-            </Link>
-            <Link href="/dashboard/admin/alerts" className="block">
-              <Button variant="ghost" className="w-full justify-start hover:bg-accent/10">
-                <AlertCircle className="w-4 h-4 mr-2" />
-                Risk Alerts
-              </Button>
-            </Link>
-            <Link href="/dashboard/admin/students" className="block">
-              <Button variant="ghost" className="w-full justify-start hover:bg-accent/10">
-                <Users className="w-4 h-4 mr-2" />
-                Students
-              </Button>
-            </Link>
-            <Link href="/dashboard/admin/feedback" className="block">
-              <Button variant="ghost" className="w-full justify-start hover:bg-accent/10">
-                <BarChart3 className="w-4 h-4 mr-2" />
-                Feedback
-              </Button>
-            </Link>
-          </div>
-        </aside>
-
-        {/* Main Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          {/* Welcome Section */}
-          <div className="mb-8">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Campus Intelligence Dashboard</h1>
-            <p className="text-muted-foreground">Institution Overview • Real-time Analytics</p>
-          </div>
-
-          {/* Key Metrics */}
-          <div className="grid md:grid-cols-4 gap-4 mb-8">
-            <Card className="p-6 border-border">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">Total Students</p>
-                  <p className="text-3xl font-bold">2,847</p>
-                </div>
-                <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                  <Users className="w-6 h-6 text-primary" />
-                </div>
-              </div>
-              <div className="mt-4 text-sm text-green-600">
-                ↑ 12% this semester
-              </div>
-            </Card>
-
-            <Card className="p-6 border-border">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">Average GPA</p>
-                  <p className="text-3xl font-bold">3.42</p>
-                </div>
-                <div className="w-12 h-12 rounded-lg bg-secondary/20 flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-secondary" />
-                </div>
-              </div>
-              <div className="mt-4 text-sm text-green-600">
-                ↑ 0.15 improvement
-              </div>
-            </Card>
-
-            <Card className="p-6 border-border">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">At-Risk Students</p>
-                  <p className="text-3xl font-bold">342</p>
-                </div>
-                <div className="w-12 h-12 rounded-lg bg-red-100/50 flex items-center justify-center">
-                  <AlertCircle className="w-6 h-6 text-red-600" />
-                </div>
-              </div>
-              <div className="mt-4 text-sm text-red-600">
-                ↑ 23 new alerts
-              </div>
-            </Card>
-
-            <Card className="p-6 border-border">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">Placement Ready</p>
-                  <p className="text-3xl font-bold">1,923</p>
-                </div>
-                <div className="w-12 h-12 rounded-lg bg-green-100/50 flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-green-600" />
-                </div>
-              </div>
-              <div className="mt-4 text-sm text-green-600">
-                67.6% of students
-              </div>
-            </Card>
-          </div>
-
-          {/* Main Grid */}
-          <div className="grid lg:grid-cols-3 gap-8">
-            {/* Left Column */}
-            <div className="lg:col-span-2 space-y-8">
-              {/* Department Performance */}
-              <Card className="p-8 border-border">
-                <h2 className="text-2xl font-bold mb-6">Department Performance</h2>
-                <div className="space-y-6">
-                  {[
-                    { dept: 'Computer Science', avg: 3.65, students: 342, atRisk: 28 },
-                    { dept: 'Electronics Engineering', avg: 3.42, students: 298, atRisk: 35 },
-                    { dept: 'Mechanical Engineering', avg: 3.28, students: 276, atRisk: 48 },
-                    { dept: 'Civil Engineering', avg: 3.35, students: 312, atRisk: 42 },
-                  ].map((item) => (
-                    <div key={item.dept} className="p-4 bg-card/50 rounded-lg border border-border hover:border-primary/50 transition">
-                      <div className="flex items-center justify-between mb-2">
-                        <p className="font-semibold">{item.dept}</p>
-                        <p className="text-sm font-semibold text-primary">Avg GPA: {item.avg}</p>
-                      </div>
-                      <div className="flex gap-6 text-sm text-muted-foreground">
-                        <span>{item.students} students</span>
-                        <span className="text-red-600">{item.atRisk} at-risk</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-
-              {/* Subject-wise Failure Rate */}
-              <Card className="p-8 border-border">
-                <h2 className="text-2xl font-bold mb-6">Subject Analysis</h2>
-                <div className="space-y-4">
-                  {[
-                    { subject: 'Data Structures', failure: 12, trend: 'down' },
-                    { subject: 'Database Management', failure: 18, trend: 'up' },
-                    { subject: 'Web Technologies', failure: 15, trend: 'stable' },
-                    { subject: 'Operating Systems', failure: 22, trend: 'up' },
-                    { subject: 'Algorithms', failure: 14, trend: 'down' },
-                  ].map((item) => (
-                    <div
-                      key={item.subject}
-                      className="flex items-center justify-between p-4 bg-card/50 rounded-lg border border-border"
-                    >
-                      <div>
-                        <p className="font-semibold">{item.subject}</p>
-                        <p className="text-sm text-muted-foreground">Failure rate: {item.failure}%</p>
-                      </div>
-                      <div className={`text-xs font-semibold px-2 py-1 rounded ${
-                        item.trend === 'down' ? 'bg-green-100 text-green-800' :
-                        item.trend === 'up' ? 'bg-red-100 text-red-800' :
-                        'bg-yellow-100 text-yellow-800'
-                      }`}>
-                        {item.trend === 'down' ? '↓' : item.trend === 'up' ? '↑' : '→'} {item.trend}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-            </div>
-
-            {/* Right Column */}
-            <div className="space-y-8">
-              {/* Quick Actions */}
-              <Card className="p-8 border-border">
-                <h2 className="text-xl font-bold mb-6">Quick Actions</h2>
-                <div className="space-y-3">
-                  <Button className="w-full justify-start bg-primary hover:bg-primary/90">
-                    <AlertCircle className="w-4 h-4 mr-2" />
-                    View At-Risk Students
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start bg-transparent">
-                    <TrendingUp className="w-4 h-4 mr-2" />
-                    Placement Analytics
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start bg-transparent">
-                    <BarChart3 className="w-4 h-4 mr-2" />
-                    Generate Report
-                  </Button>
-                </div>
-              </Card>
-
-              {/* Alerts */}
-              <Card className="p-8 border-border">
-                <h2 className="text-xl font-bold mb-6">Critical Alerts</h2>
-                <div className="space-y-3">
-                  <div className="p-4 rounded-lg bg-red-100/30 border border-red-300/50">
-                    <p className="text-sm font-semibold text-red-800 mb-1">High Failure Rate</p>
-                    <p className="text-xs text-red-700">Operating Systems has 22% failure rate this semester</p>
-                  </div>
-                  <div className="p-4 rounded-lg bg-orange-100/30 border border-orange-300/50">
-                    <p className="text-sm font-semibold text-orange-800 mb-1">Grade Distribution</p>
-                    <p className="text-xs text-orange-700">CS dept trending above 3.65 - monitor closely</p>
-                  </div>
-                  <div className="p-4 rounded-lg bg-yellow-100/30 border border-yellow-300/50">
-                    <p className="text-sm font-semibold text-yellow-800 mb-1">Placement Risk</p>
-                    <p className="text-xs text-yellow-700">98 students below 60% career readiness score</p>
-                  </div>
-                </div>
-              </Card>
-
-              {/* Placement Status */}
-              <Card className="p-8 border-border">
-                <h2 className="text-xl font-bold mb-6">Placement Status</h2>
-                <div className="space-y-3">
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <p className="text-sm font-semibold">Ready</p>
-                      <p className="text-sm font-semibold text-green-600">1,923</p>
-                    </div>
-                    <div className="h-2 bg-muted rounded-full overflow-hidden">
-                      <div className="h-full bg-green-500" style={{ width: '67.6%' }} />
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <p className="text-sm font-semibold">In Progress</p>
-                      <p className="text-sm font-semibold text-yellow-600">582</p>
-                    </div>
-                    <div className="h-2 bg-muted rounded-full overflow-hidden">
-                      <div className="h-full bg-yellow-500" style={{ width: '20.4%' }} />
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <p className="text-sm font-semibold">Not Ready</p>
-                      <p className="text-sm font-semibold text-red-600">342</p>
-                    </div>
-                    <div className="h-2 bg-muted rounded-full overflow-hidden">
-                      <div className="h-full bg-red-500" style={{ width: '12%' }} />
-                    </div>
-                  </div>
-                </div>
-              </Card>
-            </div>
-          </div>
-        </main>
-      </div>
+      </main>
     </div>
   )
 }

@@ -11,11 +11,12 @@ export const metadata: Metadata = {
   title: 'GROW-DEX | AI Platform for Student Success',
   description: 'AI-powered platform that helps students excel academically with personalized study plans, career guidance, and stress management tools.',
   generator: 'v0.app',
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
-  },
+}
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
 }
 
 export default function RootLayout({

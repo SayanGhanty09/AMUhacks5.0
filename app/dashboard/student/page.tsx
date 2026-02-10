@@ -1,21 +1,35 @@
 'use client'
 
-import Link from 'next/link'
-import { Button } from '@/components/ui/button'
+import { StudentSidebar } from '@/components/student-sidebar'
 import { Card } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
-import { LogOut, Menu, X, BarChart3, BookOpen, TrendingUp, AlertCircle, CheckCircle, Zap } from 'lucide-react'
+import {
+  BarChart3,
+  TrendingUp,
+  AlertCircle,
+  CheckCircle,
+  Zap,
+  BookOpen,
+  X,
+  Target,
+  ArrowRight,
+  Sparkles,
+  Calendar,
+  Clock,
+  ChevronRight
+} from 'lucide-react'
 import { useState } from 'react'
 
 export default function StudentDashboard() {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
   const [showWelcome, setShowWelcome] = useState(true)
 
   // Mock data
   const studentData = {
     name: 'Aarav Kumar',
     email: 'aarav.kumar@university.edu',
-    gpa: 3.7,
+    gpa: 8.42,
     careerReadiness: 78,
     stressLevel: 45,
     semester: 4,
@@ -26,287 +40,205 @@ export default function StudentDashboard() {
     ],
   }
 
-  const getStressColor = (level: number) => {
-    if (level < 30) return 'text-green-600'
-    if (level < 60) return 'text-yellow-600'
-    return 'text-red-600'
-  }
-
-  const getStressBg = (level: number) => {
-    if (level < 30) return 'bg-green-50'
-    if (level < 60) return 'bg-yellow-50'
-    return 'bg-red-50'
-  }
-
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Header */}
-      <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
-        <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="lg:hidden"
-            >
-              {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <Zap className="w-5 h-5 text-primary-foreground" />
-              </div>
-              <span className="font-bold text-xl">GROW-DEX</span>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="text-sm text-muted-foreground">{studentData.name}</span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => window.location.href = '/'}
-            >
-              <LogOut className="w-4 h-4" />
-            </Button>
-          </div>
-        </div>
-      </header>
+      <StudentSidebar />
 
-      <div className="flex">
-        {/* Sidebar */}
-        <aside
-          className={`fixed lg:static inset-y-0 left-0 w-64 bg-card border-r border-border transform transition-transform ${
-            sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
-          style={{ top: '64px' }}
-        >
-          <div className="p-6 space-y-4">
-            <Link href="/dashboard/student" className="block">
-              <Button variant="ghost" className="w-full justify-start bg-primary/10 text-primary hover:bg-primary/20">
-                <BarChart3 className="w-4 h-4 mr-2" />
-                Overview
-              </Button>
-            </Link>
-            <Link href="/dashboard/student/planner" className="block">
-              <Button variant="ghost" className="w-full justify-start hover:bg-accent/10">
-                <BookOpen className="w-4 h-4 mr-2" />
-                Study Planner
-              </Button>
-            </Link>
-            <Link href="/dashboard/student/skills" className="block">
-              <Button variant="ghost" className="w-full justify-start hover:bg-accent/10">
-                <TrendingUp className="w-4 h-4 mr-2" />
-                Skills
-              </Button>
-            </Link>
-            <Link href="/dashboard/student/career" className="block">
-              <Button variant="ghost" className="w-full justify-start hover:bg-accent/10">
-                <CheckCircle className="w-4 h-4 mr-2" />
-                Career
-              </Button>
-            </Link>
-            <Link href="/dashboard/student/wellness" className="block">
-              <Button variant="ghost" className="w-full justify-start hover:bg-accent/10">
-                <AlertCircle className="w-4 h-4 mr-2" />
-                Wellness
-              </Button>
-            </Link>
-          </div>
-        </aside>
+      <main className="lg:pl-64 pt-16 min-h-screen relative overflow-hidden">
+        {/* Background Depth Elements */}
+        <div className="absolute top-20 right-[10%] w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-20 left-[5%] w-96 h-96 bg-secondary/5 rounded-full blur-3xl animate-float" />
 
-        {/* Main Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto relative z-10">
           {/* Welcome Alert */}
           {showWelcome && (
-            <div className="mb-6 p-4 bg-secondary/10 border border-secondary/30 rounded-lg flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-secondary" />
+            <div className="mb-8 p-6 glass-card rounded-2xl flex items-center justify-between border-primary/20 bg-primary/5 group relative overflow-hidden">
+              <div className="absolute left-0 top-0 w-1 h-full bg-primary" />
+              <div className="flex items-center gap-4">
+                <div className="p-2 bg-primary/10 rounded-xl">
+                  <Sparkles className="w-6 h-6 text-primary" />
+                </div>
                 <div>
-                  <p className="font-semibold text-sm">Welcome back, {studentData.name}!</p>
-                  <p className="text-xs text-muted-foreground">You're on track for an excellent semester</p>
+                  <p className="font-black text-slate-900 tracking-tight">Welcome back, {studentData.name}!</p>
+                  <p className="text-sm text-slate-600 font-medium tracking-tight">Your overall progress is 15% better than last semester. Keep it up!</p>
                 </div>
               </div>
-              <button onClick={() => setShowWelcome(false)} className="text-muted-foreground hover:text-foreground">
-                <X className="w-4 h-4" />
+              <button onClick={() => setShowWelcome(false)} className="p-2 hover:bg-black/5 rounded-full transition-colors">
+                <X className="w-5 h-5 text-slate-400" />
               </button>
             </div>
           )}
 
-          {/* Welcome Section */}
-          <div className="mb-8">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Your Growth Dashboard</h1>
-            <p className="text-muted-foreground">Semester {studentData.semester} • Track your academic journey and progress</p>
+          {/* Header */}
+          <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <p className="text-secondary font-black text-xs uppercase tracking-[0.3em] mb-3">Student Growth Portal</p>
+              <h1 className="text-4xl font-black tracking-tighter text-slate-900 mb-2">Personal Growth Dashboard</h1>
+              <p className="text-muted-foreground font-medium">Tracking Semester {studentData.semester} • Computer Science Engineering</p>
+            </div>
+            <div className="flex gap-3">
+              <Button variant="outline" className="rounded-xl border-2 font-bold px-6 h-12 hover:bg-white transition-all">View Full Profile</Button>
+              <Button className="rounded-xl bg-secondary hover:bg-secondary/80 text-foreground font-bold px-8 h-12 shadow-lg shadow-secondary/25 hover:scale-105 transition-all">My Goals</Button>
+            </div>
           </div>
 
           {/* Key Metrics */}
-          <div className="grid md:grid-cols-4 gap-4 mb-8">
-            <Card className="p-6 border-border hover:shadow-lg transition-shadow">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase mb-1">Current GPA</p>
-                  <p className="text-4xl font-bold text-primary">{studentData.gpa}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            {[
+              { label: 'Current GPA', value: studentData.gpa, icon: BarChart3, color: 'text-primary', bg: 'bg-primary/10', trend: '+0.2 gain' },
+              { label: 'Career Ready', value: studentData.careerReadiness + '%', icon: Target, color: 'text-secondary', bg: 'bg-secondary/10', trend: 'Tier-1 track' },
+              { label: 'Stress Index', value: studentData.stressLevel + '%', icon: AlertCircle, color: 'text-yellow-600', bg: 'bg-yellow-500/10', trend: 'Moderate' },
+              { label: 'Study Streak', value: '15 Days', icon: Zap, color: 'text-orange-500', bg: 'bg-orange-500/10', trend: 'Master level' },
+            ].map((stat, i) => (
+              <Card key={i} className="glass-card p-6 group hover:translate-y-[-4px] transition-all duration-300">
+                <div className="flex items-center justify-between mb-4">
+                  <div className={`p-3 rounded-2xl ${stat.bg} ${stat.color} group-hover:scale-110 transition-transform`}>
+                    <stat.icon className="w-6 h-6" />
+                  </div>
+                  <Badge variant="secondary" className="bg-white/50 text-[10px] font-black py-0.5 border-none">ACTIVE</Badge>
                 </div>
-                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <BarChart3 className="w-7 h-7 text-primary" />
+                <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">{stat.label}</p>
+                <p className="text-3xl font-black text-slate-900 mb-2">{stat.value}</p>
+                <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-70">
+                  {stat.trend}
                 </div>
-              </div>
-              <div className="text-xs text-green-600 font-semibold flex items-center gap-1">
-                <TrendingUp className="w-3 h-3" /> 0.2 this semester
-              </div>
-            </Card>
-
-            <Card className="p-6 border-border hover:shadow-lg transition-shadow">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase mb-1">Career Ready</p>
-                  <p className="text-4xl font-bold text-secondary">{studentData.careerReadiness}%</p>
-                </div>
-                <div className="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center">
-                  <TrendingUp className="w-7 h-7 text-secondary" />
-                </div>
-              </div>
-              <Progress value={studentData.careerReadiness} className="h-2 mt-2" />
-            </Card>
-
-            <Card className="p-6 border-border hover:shadow-lg transition-shadow">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase mb-1">Stress Level</p>
-                  <p className={`text-4xl font-bold ${getStressColor(studentData.stressLevel)}`}>{studentData.stressLevel}%</p>
-                </div>
-                <div className={`w-14 h-14 rounded-lg ${getStressBg(studentData.stressLevel)} flex items-center justify-center`}>
-                  <AlertCircle className={`w-7 h-7 ${getStressColor(studentData.stressLevel)}`} />
-                </div>
-              </div>
-              <Progress value={studentData.stressLevel} className="h-2 mt-2" />
-            </Card>
-
-            <Card className="p-6 border-border hover:shadow-lg transition-shadow">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase mb-1">Study Streak</p>
-                  <p className="text-4xl font-bold text-secondary">15</p>
-                </div>
-                <div className="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center">
-                  <Zap className="w-7 h-7 text-secondary" />
-                </div>
-              </div>
-              <p className="text-xs text-muted-foreground mt-2">Days in a row</p>
-            </Card>
+              </Card>
+            ))}
           </div>
 
-          {/* Main Grid */}
           <div className="grid lg:grid-cols-3 gap-8">
-            {/* Left Column - Larger Cards */}
+            {/* Left Column */}
             <div className="lg:col-span-2 space-y-8">
-              {/* Performance Overview */}
-              <Card className="p-8 border-border">
-                <h2 className="text-2xl font-bold mb-6">Performance Overview</h2>
-                <div className="space-y-6">
+              {/* Performance Analysis */}
+              <Card className="glass-card p-8">
+                <div className="flex items-center justify-between mb-10">
+                  <h2 className="text-2xl font-black text-slate-900 flex items-center gap-2">
+                    <TrendingUp className="w-6 h-6 text-primary" /> Skill Mastery Timeline
+                  </h2>
+                  <Button variant="ghost" size="sm" className="font-bold text-primary">All Subjects</Button>
+                </div>
+                <div className="space-y-8">
                   {[
-                    { subject: 'Data Structures', score: 92, progress: 92 },
-                    { subject: 'Database Management', score: 88, progress: 88 },
-                    { subject: 'Web Development', score: 85, progress: 85 },
-                    { subject: 'Operating Systems', score: 78, progress: 78 },
-                  ].map((item) => (
-                    <div key={item.subject}>
-                      <div className="flex items-center justify-between mb-2">
-                        <p className="font-semibold">{item.subject}</p>
-                        <p className="text-sm font-semibold text-primary">{item.score}%</p>
+                    { subject: 'Data Structures', score: 92, status: 'Advanced', color: 'bg-primary' },
+                    { subject: 'Database Systems', score: 88, status: 'Proficient', color: 'bg-secondary' },
+                    { subject: 'Applied Physics', score: 75, status: 'Intermediate', color: 'bg-yellow-500' },
+                    { subject: 'Web Architecture', score: 85, status: 'Proficient', color: 'bg-indigo-500' },
+                  ].map((item, i) => (
+                    <div key={i} className="group cursor-pointer">
+                      <div className="flex items-center justify-between mb-3">
+                        <div>
+                          <p className="font-black text-slate-800 text-lg group-hover:text-primary transition-colors">{item.subject}</p>
+                          <Badge variant="outline" className="text-[10px] font-bold border-muted-foreground/30 text-muted-foreground">{item.status}</Badge>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-black text-xl text-slate-900">{item.score}%</p>
+                        </div>
                       </div>
-                      <Progress value={item.progress} className="h-2" />
+                      <div className="h-3 bg-slate-100 rounded-full overflow-hidden relative">
+                        <div
+                          className={`h-full ${item.color} transition-all duration-1000 group-hover:brightness-110`}
+                          style={{ width: `${item.score}%` }}
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
               </Card>
 
-              {/* Upcoming Deadlines */}
-              <Card className="p-8 border-border">
-                <h2 className="text-2xl font-bold mb-6">Upcoming Deadlines</h2>
-                <div className="space-y-4">
-                  {[
-                    { task: 'Data Structures Assignment', date: 'Tomorrow', priority: 'high' },
-                    { task: 'Database Project Submission', date: 'In 5 days', priority: 'medium' },
-                    { task: 'Web Dev Final Project', date: 'In 2 weeks', priority: 'medium' },
-                    { task: 'OS Exam Preparation', date: 'In 3 weeks', priority: 'low' },
-                  ].map((item, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center justify-between p-4 bg-card/50 rounded-lg border border-border hover:border-primary/50 transition"
-                    >
-                      <div>
-                        <p className="font-semibold">{item.task}</p>
-                        <p className="text-sm text-muted-foreground">{item.date}</p>
+              {/* Deadlines Section */}
+              <div className="grid md:grid-cols-2 gap-8">
+                <Card className="glass-card p-8">
+                  <h2 className="text-xl font-black text-slate-900 mb-6 flex items-center gap-2">
+                    <Clock className="w-5 h-5 text-destructive" /> Crucial Deadlines
+                  </h2>
+                  <div className="space-y-4">
+                    {[
+                      { title: 'DSA Final Assignment', date: 'Tomorrow', urgency: 'High' },
+                      { title: 'DBMS Quiz 2', date: 'In 2 days', urgency: 'Moderate' },
+                    ].map((item, i) => (
+                      <div key={i} className="p-4 rounded-2xl bg-white border border-border group hover:border-primary/50 transition-all cursor-pointer">
+                        <div className="flex justify-between items-start mb-1">
+                          <h4 className="font-bold text-sm text-slate-800">{item.title}</h4>
+                          <Badge className={`text-[9px] font-black uppercase ${item.urgency === 'High' ? 'bg-red-500' : 'bg-primary'}`}>{item.urgency}</Badge>
+                        </div>
+                        <p className="text-xs text-muted-foreground flex items-center gap-1 font-medium italic"><Calendar className="w-3 h-3" /> {item.date}</p>
                       </div>
-                      <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                        item.priority === 'high' ? 'bg-red-100 text-red-800' :
-                        item.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                        'bg-green-100 text-green-800'
-                      }`}>
-                        {item.priority}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Card>
+                    ))}
+                  </div>
+                  <Button variant="ghost" className="w-full mt-6 text-xs font-black text-primary hover:bg-primary/5">OPEN CALENDAR <ChevronRight className="w-4 h-4" /></Button>
+                </Card>
+
+                <Card className="glass-card p-8 bg-black border-slate-800">
+                  <Sparkles className="w-8 h-8 text-secondary mb-4 animate-float" />
+                  <h2 className="text-xl font-black text-white mb-2">AI Micro-Mentor</h2>
+                  <p className="text-xs text-slate-400 font-medium leading-relaxed mb-6">"Based on your <b>Web Architecture</b> scores, I suggest reviewing 'Server-side rendering' today for a 15% better retention rate."</p>
+                  <Button className="w-full bg-white text-black hover:bg-slate-200 font-black rounded-xl h-12">Ask My Mentor</Button>
+                </Card>
+              </div>
             </div>
 
             {/* Right Column */}
             <div className="space-y-8">
               {/* Quick Actions */}
-              <Card className="p-8 border-border">
-                <h2 className="text-xl font-bold mb-6">Quick Actions</h2>
-                <div className="space-y-3">
-                  <Button className="w-full justify-start bg-primary hover:bg-primary/90">
-                    <BookOpen className="w-4 h-4 mr-2" />
-                    View Study Plan
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start bg-transparent">
-                    <TrendingUp className="w-4 h-4 mr-2" />
-                    Update Skills
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start bg-transparent">
-                    <CheckCircle className="w-4 h-4 mr-2" />
-                    Career Guidance
-                  </Button>
+              <Card className="glass-card p-8 group overflow-hidden relative">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform" />
+                <h2 className="text-xl font-black text-slate-900 mb-6">Portal Actions</h2>
+                <div className="grid gap-3 relative z-10">
+                  {[
+                    { label: 'Weekly Study Plan', icon: BookOpen, primary: true },
+                    { label: 'Career Pathway', icon: ArrowRight, primary: false },
+                    { label: 'Stress Management', icon: Zap, primary: false },
+                    { label: 'Skill Gap Analysis', icon: Target, primary: false },
+                  ].map((action, i) => (
+                    <Button
+                      key={i}
+                      variant={action.primary ? 'default' : 'outline'}
+                      className={`w-full justify-between h-12 rounded-xl font-bold transition-all px-4 ${action.primary ? 'shadow-lg shadow-primary/20' : 'hover:bg-white hover:border-primary/50'}`}
+                    >
+                      <span className="flex items-center gap-2"><action.icon className="w-4 h-4" /> {action.label}</span>
+                      <ChevronRight className="w-4 h-4 opacity-50" />
+                    </Button>
+                  ))}
                 </div>
               </Card>
 
-              {/* Recommended Actions */}
-              <Card className="p-8 border-border">
-                <h2 className="text-xl font-bold mb-6">AI Insights</h2>
-                <div className="space-y-4">
-                  <div className="p-4 rounded-lg bg-primary/10 border border-primary/20">
-                    <p className="text-sm font-semibold text-primary mb-1">Focus on DSA</p>
-                    <p className="text-xs text-primary/80">Your performance in Data Structures is strong. Maintain this momentum!</p>
+              {/* Recommended Progress */}
+              <Card className="glass-card p-8">
+                <h2 className="text-xl font-black text-slate-900 mb-6 underline decoration-secondary decoration-4 underline-offset-8">Growth Path</h2>
+                <div className="space-y-6">
+                  <div className="relative pl-6 border-l-2 border-slate-100">
+                    <div className="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-primary" />
+                    <h4 className="text-sm font-bold text-slate-800">Advanced Analytics Certification</h4>
+                    <p className="text-xs text-muted-foreground mt-1">Completion recommended by April</p>
                   </div>
-                  <div className="p-4 rounded-lg bg-secondary/10 border border-secondary/20">
-                    <p className="text-sm font-semibold text-secondary mb-1">Improve Web Dev</p>
-                    <p className="text-xs text-secondary/80">Consider dedicating 2-3 extra hours weekly to strengthen your web development skills.</p>
+                  <div className="relative pl-6 border-l-2 border-slate-100 opacity-50">
+                    <div className="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-slate-200" />
+                    <h4 className="text-sm font-bold text-slate-400">Industry Internship Phase 1</h4>
+                    <p className="text-xs text-muted-foreground mt-1 text-slate-300">Targeting Mid-Summer 2024</p>
                   </div>
-                  <div className="p-4 rounded-lg bg-yellow-100/30 border border-yellow-600/20">
-                    <p className="text-sm font-semibold text-yellow-800 mb-1">Balance Workload</p>
-                    <p className="text-xs text-yellow-700">Your stress level is rising. Try scheduling 30 min breaks between study sessions.</p>
-                  </div>
+                  <Button className="w-full h-11 bg-slate-900 text-white hover:bg-slate-800 rounded-xl font-bold mt-4 shadow-xl shadow-slate-900/10">Project Roadmap</Button>
                 </div>
               </Card>
 
               {/* Skills Summary */}
-              <Card className="p-8 border-border">
-                <h2 className="text-xl font-bold mb-6">Top Skills</h2>
+              <Card className="glass-card p-8">
+                <h2 className="text-xl font-black text-slate-900 mb-6">Top Proficiency</h2>
                 <div className="flex flex-wrap gap-2">
                   {['Python', 'JavaScript', 'Database Design', 'Problem Solving', 'Leadership'].map((skill) => (
-                    <div
+                    <Badge
                       key={skill}
-                      className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold"
+                      variant="secondary"
+                      className="px-4 py-1.5 rounded-xl bg-primary/5 text-primary border-primary/10 font-bold text-[10px] uppercase tracking-wider"
                     >
                       {skill}
-                    </div>
+                    </Badge>
                   ))}
                 </div>
               </Card>
             </div>
           </div>
-        </main>
-      </div>
+        </div>
+      </main>
     </div>
   )
 }

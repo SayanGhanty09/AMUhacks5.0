@@ -3,48 +3,59 @@
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Menu, X, BookOpen, Brain, TrendingUp, AlertCircle, CheckCircle } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import {
+  Menu,
+  X,
+  BookOpen,
+  Brain,
+  TrendingUp,
+  AlertCircle,
+  CheckCircle,
+  Zap,
+  ArrowRight,
+  ChevronRight,
+  Sparkles,
+  ShieldCheck,
+  Globe,
+  BarChart3,
+  Target
+} from 'lucide-react'
 import { useState } from 'react'
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground selection:bg-indigo-100 selection:text-indigo-900">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <Brain className="w-5 h-5 text-primary-foreground" />
+      <nav className="sticky top-0 z-50 bg-white/70 backdrop-blur-xl border-b border-white/20">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="flex justify-between items-center h-20">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-primary shadow-lg shadow-primary/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <Brain className="w-6 h-6 text-primary-foreground" />
               </div>
-              <span className="font-bold text-xl">GROW-DEX</span>
+              <span className="font-black text-2xl tracking-tighter text-slate-900 leading-none">GROW-DEX</span>
             </Link>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex items-center gap-8">
-              <Link href="/features" className="text-sm hover:text-primary transition">
-                Features
-              </Link>
-              <Link href="/how-it-works" className="text-sm hover:text-primary transition">
-                How It Works
-              </Link>
-              <Link href="/about" className="text-sm hover:text-primary transition">
-                About
-              </Link>
+            <div className="hidden md:flex items-center gap-10">
+              <Link href="#" className="text-sm font-bold text-slate-600 hover:text-primary transition-colors">Features</Link>
+              <Link href="#" className="text-sm font-bold text-slate-600 hover:text-primary transition-colors">Intelligence</Link>
+              <Link href="#" className="text-sm font-bold text-slate-600 hover:text-primary transition-colors">Institutions</Link>
             </div>
 
             {/* Auth Buttons */}
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-4">
               <Link href="/login">
-                <Button variant="ghost" size="sm">
+                <Button variant="ghost" className="font-bold text-slate-700 hover:bg-slate-100/50 rounded-xl px-6">
                   Login
                 </Button>
               </Link>
               <Link href="/signup">
-                <Button size="sm" className="bg-primary hover:bg-primary/90">
-                  Sign Up
+                <Button className="bg-slate-900 text-white hover:bg-slate-800 rounded-xl font-black px-8 h-12 shadow-xl shadow-slate-900/10">
+                  Begin Journey
                 </Button>
               </Link>
             </div>
@@ -52,317 +63,225 @@ export default function Home() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden"
+              className="md:hidden p-2 rounded-xl hover:bg-slate-100 transition-colors"
             >
-              {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-
-          {/* Mobile Menu */}
-          {mobileMenuOpen && (
-            <div className="md:hidden pb-4 border-t border-border">
-              <Link href="/features" className="block py-2 text-sm hover:text-primary">
-                Features
-              </Link>
-              <Link href="/how-it-works" className="block py-2 text-sm hover:text-primary">
-                How It Works
-              </Link>
-              <Link href="/about" className="block py-2 text-sm hover:text-primary">
-                About
-              </Link>
-              <div className="flex gap-2 mt-4">
-                <Link href="/login" className="flex-1">
-                  <Button variant="outline" size="sm" className="w-full bg-transparent">
-                    Login
-                  </Button>
-                </Link>
-                <Link href="/signup" className="flex-1">
-                  <Button size="sm" className="w-full bg-primary hover:bg-primary/90">
-                    Sign Up
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          )}
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl -z-10" />
+      <section className="relative pt-20 pb-32 overflow-hidden">
+        {/* Background Accents */}
+        <div className="absolute top-0 right-0 w-[40%] h-[50%] bg-primary/10 rounded-full blur-[120px] -z-10 animate-pulse" />
+        <div className="absolute bottom-0 left-0 w-[50%] h-[60%] bg-secondary/10 rounded-full blur-[120px] -z-10" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-balance leading-tight mb-6">
-                AI Platform for Student Success
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="text-center lg:text-left">
+              <Badge className="bg-primary/10 text-primary border-none font-black tracking-[0.2em] mb-6 px-4 py-1.5 uppercase text-[10px]">
+                AI-Driven Academic Excellence
+              </Badge>
+              <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-slate-900 leading-[0.9] mb-8">
+                The Intelligence Layer for <span className="text-primary italic">Student Success</span>
               </h1>
-              <p className="text-lg text-muted-foreground mb-8 text-balance">
-                Transform your academic journey with personalized study plans, career guidance, and AI-powered insights designed for your success.
+              <p className="text-lg md:text-xl text-slate-600 font-medium mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                Transform institutional performance with personalized study protocols, predictive career roadmaps, and deep academic AI insights.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
                 <Link href="/signup">
-                  <Button size="lg" className="w-full sm:w-auto bg-primary hover:bg-primary/90">
-                    Get Started
+                  <Button className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground font-black px-10 h-14 rounded-2xl text-lg shadow-2xl shadow-primary/30 hover:scale-105 transition-all">
+                    Start Now <ChevronRight className="w-5 h-5 ml-2" />
                   </Button>
                 </Link>
                 <Link href="/login?role=admin">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="w-full sm:w-auto bg-transparent"
-                  >
-                    Admin Login
+                  <Button variant="outline" className="w-full sm:w-auto bg-white/50 backdrop-blur rounded-2xl font-black px-10 h-14 text-lg border-2 border-slate-200 hover:bg-white transition-all">
+                    Institutional Portal
                   </Button>
                 </Link>
               </div>
+
+              <div className="mt-12 flex items-center justify-center lg:justify-start gap-8 grayscale opacity-50 group border-t border-slate-100 pt-8 mt-16 max-w-lg mx-auto lg:mx-0">
+                <div className="flex flex-col">
+                  <span className="text-2xl font-black text-slate-900">2.4k+</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Students</span>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-2xl font-black text-slate-900">92%</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Success Rate</span>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-2xl font-black text-slate-900">12+</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Institutions</span>
+                </div>
+              </div>
             </div>
 
-            {/* Hero Illustration */}
-            <div className="hidden md:block">
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-2xl blur-xl" />
-                <div className="relative bg-card rounded-2xl p-8 border border-border">
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                        <BookOpen className="w-6 h-6 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold">Smart Study Planner</p>
-                        <p className="text-sm text-muted-foreground">AI-generated schedules</p>
-                      </div>
+            {/* Premium Illustration */}
+            <div className="relative group">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/30 rounded-[3rem] blur-3xl opacity-20 group-hover:opacity-40 transition-opacity" />
+              <Card className="glass-card rounded-[2.5rem] p-10 border-white/40 shadow-2xl relative z-10 overflow-hidden transform group-hover:translate-y-[-10px] transition-transform duration-700">
+                <div className="absolute top-0 right-0 p-8">
+                  <Sparkles className="w-8 h-8 text-primary animate-pulse" />
+                </div>
+                <div className="space-y-10">
+                  <div className="flex gap-6 items-center">
+                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
+                      <Zap className="w-8 h-8 text-primary" />
                     </div>
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-lg bg-secondary/20 flex items-center justify-center">
-                        <TrendingUp className="w-6 h-6 text-secondary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold">Career Readiness</p>
-                        <p className="text-sm text-muted-foreground">Track your progress</p>
-                      </div>
+                    <div>
+                      <p className="text-slate-900 font-black text-xl">Real-time Optimization</p>
+                      <p className="text-slate-500 font-medium text-sm">AI adjusting schedules in milliseconds</p>
                     </div>
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                        <AlertCircle className="w-6 h-6 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold">Stress Tracker</p>
-                        <p className="text-sm text-muted-foreground">Monitor wellness</p>
-                      </div>
+                  </div>
+                  <div className="flex gap-6 items-center translate-x-12 opacity-80 scale-95 blur-[1px]">
+                    <div className="w-16 h-16 rounded-2xl bg-secondary/10 flex items-center justify-center">
+                      <ShieldCheck className="w-8 h-8 text-secondary" />
+                    </div>
+                    <div>
+                      <p className="text-slate-900 font-bold text-xl">Placement Prediction</p>
+                      <p className="text-slate-500 font-medium text-sm">94% Accuracy on student outcomes</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-6 items-center">
+                    <div className="w-16 h-16 rounded-2xl bg-slate-900 flex items-center justify-center">
+                      <Globe className="w-8 h-8 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-slate-900 font-black text-xl">Global Benchmarking</p>
+                      <p className="text-slate-500 font-medium text-sm">Measure against industry standards</p>
                     </div>
                   </div>
                 </div>
-              </div>
+
+                <div className="mt-12 pt-8 border-t border-slate-100 flex items-center justify-between">
+                  <div className="flex -space-x-3">
+                    {[1, 2, 3, 4].map(i => (
+                      <div key={i} className={`w-10 h-10 rounded-full border-2 border-white bg-slate-200`} />
+                    ))}
+                  </div>
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">JOINED THIS WEEK</p>
+                </div>
+              </Card>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Problems Section */}
-      <section className="bg-card/50 border-y border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">The Challenges You Face</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Students today juggle multiple responsibilities without proper guidance
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: 'Academic Drift',
-                description: 'Unclear which subjects need focus',
-                icon: AlertCircle,
-              },
-              {
-                title: 'Career Confusion',
-                description: 'Uncertain about future path',
-                icon: Brain,
-              },
-              {
-                title: 'Stress & Burnout',
-                description: 'Overwhelmed with workload',
-                icon: TrendingUp,
-              },
-              {
-                title: 'Lack of Guidance',
-                description: 'No personalized direction',
-                icon: BookOpen,
-              },
-            ].map((problem, i) => (
-              <Card key={i} className="p-6 border-border hover:border-primary/50 transition">
-                <problem.icon className="w-8 h-8 text-primary mb-4" />
-                <h3 className="font-semibold mb-2">{problem.title}</h3>
-                <p className="text-sm text-muted-foreground">{problem.description}</p>
-              </Card>
-            ))}
+      {/* Trust Markers */}
+      <section className="bg-slate-900 py-16">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <p className="text-xs font-black text-slate-500 uppercase tracking-[0.4em] mb-10">Powering Modern Academia</p>
+          <div className="flex flex-wrap justify-center gap-12 opacity-30 grayscale invert">
+            {/* Mock Logos */}
+            <div className="text-2xl font-black text-white italic">UNIVERSITY PRO</div>
+            <div className="text-2xl font-black text-white">TECH ACADEMY</div>
+            <div className="text-2xl font-black text-white tracking-widest underline">EDU-LINK</div>
+            <div className="text-2xl font-black text-white italic">INSTITUTE-X</div>
           </div>
         </div>
       </section>
 
-      {/* Solution Section */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">How GROW-DEX Works</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Simple workflow to transform your academic journey
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-4 gap-6">
-            {[
-              {
-                step: '01',
-                title: 'Input',
-                description: 'Share your marks, goals, and stress levels',
-              },
-              {
-                step: '02',
-                title: 'Analyze',
-                description: 'AI analyzes performance and predicts risks',
-              },
-              {
-                step: '03',
-                title: 'Generate',
-                description: 'Get personalized study plans & roadmaps',
-              },
-              {
-                step: '04',
-                title: 'Track',
-                description: 'Monitor progress with real-time insights',
-              },
-            ].map((item, i) => (
-              <div key={i} className="relative">
-                <div className="bg-card border border-border rounded-xl p-8">
-                  <div className="text-4xl font-bold text-primary/30 mb-4">{item.step}</div>
-                  <h3 className="font-semibold mb-2">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.description}</p>
-                </div>
-                {i < 3 && (
-                  <div className="hidden md:block absolute right-0 top-1/2 w-6 h-0.5 bg-gradient-to-r from-primary/50 to-transparent" style={{ right: '-24px' }} />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features Preview */}
-      <section className="bg-card/50 border-y border-border py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Key Features</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Everything you need to succeed
-            </p>
+      {/* Features Grid */}
+      <section className="py-32 bg-white relative">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="max-w-2xl mb-20">
+            <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 mb-6">Revolutionary Tools for the <span className="text-primary italic">New Age</span></h2>
+            <p className="text-lg text-slate-600 font-medium">We've dismantled the traditional dashboard and replaced it with a dynamic, AI-driven experience.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                title: 'Smart Study Planner',
-                description: 'AI-generated timetables with deadline tracking and subject prioritization',
-                icon: BookOpen,
+                title: 'Predictive GPA Modeling',
+                desc: 'Get accurate forecasts of your final scores based on current study habits and engagement.',
+                icon: BarChart3,
+                color: 'text-primary'
               },
               {
-                title: 'Stress & Workload Tracker',
-                description: 'Weekly workload scores and burnout alerts to maintain wellness',
+                title: 'Burnout Counter-Measures',
+                desc: 'Our AI monitors workload stress and automatically adjusts your schedule to prevent burnout.',
                 icon: AlertCircle,
+                color: 'text-secondary'
               },
               {
-                title: 'Dynamic Skill Roadmap',
-                description: 'Identify skill gaps and receive personalized course suggestions',
-                icon: TrendingUp,
-              },
-              {
-                title: 'Career Readiness Score',
-                description: 'Resume analysis, skill-job matching, and placement readiness tracking',
-                icon: CheckCircle,
-              },
-              {
-                title: 'First Semester Navigator',
-                description: 'College adaptation guide with time management tips for newcomers',
-                icon: Brain,
-              },
-              {
-                title: 'Campus Analytics (Admin)',
-                description: 'Institutional dashboard with department performance and risk detection',
-                icon: TrendingUp,
-              },
-            ].map((feature, i) => (
-              <Card key={i} className="p-8 border-border hover:border-primary/50 hover:shadow-lg transition">
-                <feature.icon className="w-8 h-8 text-secondary mb-4" />
-                <h3 className="font-semibold mb-3 text-lg">{feature.title}</h3>
-                <p className="text-muted-foreground">{feature.description}</p>
+                title: 'Market-Ready Pathways',
+                desc: 'Real-time job market analysis mapped to your current skills for instant career roadmaps.',
+                icon: Target,
+                color: 'text-orange-500'
+              }
+            ].map((f, i) => (
+              <Card key={i} className="p-10 rounded-[2rem] border-slate-100 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/5 transition-all group">
+                <div className={`w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform ${f.color}`}>
+                  <f.icon className="w-8 h-8" />
+                </div>
+                <h3 className="text-xl font-black text-slate-900 mb-4">{f.title}</h3>
+                <p className="text-slate-600 font-medium leading-relaxed">{f.desc}</p>
+                <Button variant="ghost" className="mt-6 p-0 font-black text-primary hover:bg-transparent">Explore Metric <ChevronRight className="w-4 h-4 ml-1" /></Button>
               </Card>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Transform Your Growth?</h2>
-          <p className="text-lg text-muted-foreground mb-8 text-balance">
-            Join thousands of students using GROW-DEX to excel academically and build their future careers.
-          </p>
-          <Link href="/signup">
-            <Button size="lg" className="bg-primary hover:bg-primary/90">
-              Start Your Growth Journey Today
-            </Button>
-          </Link>
+      {/* Institutional CTA */}
+      <section className="py-32 relative group">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="bg-slate-900 rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full blur-[180px] opacity-20" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary rounded-full blur-[180px] opacity-20" />
+
+            <div className="relative z-10 max-w-2xl mx-auto">
+              <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-8 leading-tight">Empower Your Institution with <span className="text-primary">Intelligence</span></h2>
+              <p className="text-slate-400 text-lg md:text-xl font-medium mb-12">Join forward-thinking universities using GROW-DEX to eliminate student attrition and maximize placement success.</p>
+              <div className="flex flex-col sm:flex-row justify-center gap-4">
+                <Button className="bg-white text-black hover:bg-slate-100 rounded-2xl font-black px-12 h-16 text-lg">Partner with Us</Button>
+                <Button variant="outline" className="text-white border-white/20 hover:bg-white/10 rounded-2xl font-black px-12 h-16 text-lg">Platform Demo</Button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-card/50 border-t border-border mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
+      <footer className="bg-white pt-24 pb-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-4 gap-16 mb-24">
+            <div className="md:col-span-2">
+              <Link href="/" className="flex items-center gap-3 mb-8">
                 <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
                   <Brain className="w-5 h-5 text-primary-foreground" />
                 </div>
-                <span className="font-bold">GROW-DEX</span>
-              </div>
-              <p className="text-sm text-muted-foreground">
-                AI-powered student success platform
+                <span className="font-black text-xl tracking-tighter">GROW-DEX</span>
+              </Link>
+              <p className="text-slate-500 font-medium max-w-sm leading-relaxed">
+                We are building the world's most advanced behavioral and academic intelligence engine to empower the next generation of success.
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Product</h4>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="/features" className="text-muted-foreground hover:text-foreground">Features</Link></li>
-                <li><Link href="/how-it-works" className="text-muted-foreground hover:text-foreground">How It Works</Link></li>
-                <li><Link href="/pricing" className="text-muted-foreground hover:text-foreground">Pricing</Link></li>
+              <h4 className="font-black text-slate-900 uppercase tracking-widest text-[10px] mb-8">Ecosystem</h4>
+              <ul className="space-y-4">
+                <li><Link href="#" className="text-sm font-bold text-slate-500 hover:text-primary">Smart Planner</Link></li>
+                <li><Link href="#" className="text-sm font-bold text-slate-500 hover:text-primary">Study Protocol</Link></li>
+                <li><Link href="#" className="text-sm font-bold text-slate-500 hover:text-primary">Market Bridge</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Users</h4>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="/for-students" className="text-muted-foreground hover:text-foreground">For Students</Link></li>
-                <li><Link href="/for-institutions" className="text-muted-foreground hover:text-foreground">For Institutions</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Company</h4>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="/about" className="text-muted-foreground hover:text-foreground">About</Link></li>
-                <li><Link href="/contact" className="text-muted-foreground hover:text-foreground">Contact</Link></li>
+              <h4 className="font-black text-slate-900 uppercase tracking-widest text-[10px] mb-8">Support</h4>
+              <ul className="space-y-4">
+                <li><Link href="#" className="text-sm font-bold text-slate-500 hover:text-primary">Help Center</Link></li>
+                <li><Link href="#" className="text-sm font-bold text-slate-500 hover:text-primary">API v2 docs</Link></li>
+                <li><Link href="#" className="text-sm font-bold text-slate-500 hover:text-primary">Safety Council</Link></li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-border pt-8 text-center text-sm text-muted-foreground">
-            <p>&copy; 2024 GROW-DEX. All rights reserved.</p>
+          <div className="border-t border-slate-100 pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p className="text-slate-400 font-bold text-xs uppercase tracking-widest">&copy; 2024 GROW-DEX Intelligence. All rights reserved.</p>
+            <div className="flex gap-8">
+              <Link href="#" className="text-slate-400 font-bold text-xs uppercase tracking-widest hover:text-slate-900">Privacy</Link>
+              <Link href="#" className="text-slate-400 font-bold text-xs uppercase tracking-widest hover:text-slate-900">Ethics</Link>
+            </div>
           </div>
         </div>
       </footer>
